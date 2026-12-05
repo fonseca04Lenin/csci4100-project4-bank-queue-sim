@@ -31,6 +31,14 @@ To run against the real thing, replace it with `p4_env.py` from the course start
 ```bash
 python verify.py        # handout example
 python stress_test.py   # randomized comparison
-python experiment.py    # timing experiment
-python plot.py          # regenerate the chart
+python experiment.py    # timing experiment -> experiment.csv
+python plot.py          # chart from experiment.csv -> experiment.png (needs matplotlib)
 ```
+
+## Reproducing the results
+
+`experiment.py` uses a fixed random seed per size and reports the mean of 3 runs.
+Both priority queues are timed at n = 500, 1000, ..., 16000 (doubling). `MinHeap` is
+also run up to n = 1,024,000. `UnsortedListPQ` stops at 16,000 because its O(n^2)
+behavior would take hours at 10^6. `experiment.csv` holds the table and `experiment.png`
+the plot; rerunning the two scripts regenerates both.
